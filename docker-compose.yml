@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  api:
+    build: ./backend
+    container_name: simple-api
+    ports:
+      - "5000:5000"
+  web:
+    build: ./frontend
+    container_name: simple-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
